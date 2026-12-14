@@ -1,4 +1,4 @@
-package com.Bibblioexpress.Biblioexpress.model;
+package com.Biblioexpress.Biblioexpress.model;
 
 public abstract class Socio {
     private int id;

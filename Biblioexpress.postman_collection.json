@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "BiblioExpress API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Materiales disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/materiales/disponibles",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "materiales", "disponibles"]
+        }
+      }
+    },
+    {
+      "name": "2. Prestar material (MAT-1 a Socio 1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"MAT-1\",\n  \"idSocio\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/prestar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "prestamos", "prestar"]
+        }
+      }
+    },
+    {
+      "name": "3. Devolver material con multa (Socio 2 Premium - 3 dias campania)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"MAT-2\",\n  \"idSocio\": 2,\n  \"diasAtraso\": 3,\n  \"tipoMulta\": \"campania\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/devolver",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "prestamos", "devolver"]
+        }
+      }
+    },
+    {
+      "name": "4. Depurar DNIs duplicados",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dnis\": [\"30111222\", \" 30111222 \", \"40999888\", \"\", \"40999888\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/socios/depurar-duplicados",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "socios", "depurar-duplicados"]
+        }
+      }
+    }
+  ]
+}

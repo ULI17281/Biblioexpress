@@ -1,4 +1,4 @@
-package com.Bibblioexpress.Biblioexpress.strategy;
+package com.Biblioexpress.Biblioexpress.strategy;
 
 public interface MultaStrategy {
     double calcular(int diasAtraso);
